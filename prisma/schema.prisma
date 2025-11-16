@@ -1,0 +1,22 @@
+// prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Profissao {
+  id          String   @id @default(uuid())
+  titulo      String
+  descricao   String?
+  competencias String[] // Lista de habilidades (ex: ["Java", "SQL"])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("profissoes") // Nome da tabela no banco
+}
+
